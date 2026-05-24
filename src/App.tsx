@@ -10,12 +10,13 @@ import { TransitionsGrid } from './components/TransitionsGrid';
 import { SoundEditing } from './components/SoundEditing';
 import { Workflows } from './components/Workflows';
 import { IPadFeatures } from './components/IPadFeatures';
+import { CTABanner } from './components/CTABanner';
 import { FAQAccordion } from './components/FAQAccordion';
 import { Footer } from './components/Footer';
 
 function App() {
   return (
-    <div className="min-h-screen bg-black font-sans selection:bg-blue-500/30">
+    <div className="min-h-screen bg-black font-sans">
       <GlobalNav />
       <LocalNav />
       <main>
@@ -29,6 +30,7 @@ function App() {
         <SoundEditing />
         <Workflows />
         <IPadFeatures />
+        <CTABanner />
         <FAQAccordion />
       </main>
       <Footer />
