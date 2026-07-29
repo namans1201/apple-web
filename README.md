@@ -1,73 +1,51 @@
-# React + TypeScript + Vite
+# apple-web - branch `dev`
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**This is the latest branch** (2026-05-24 13:57). An optimisation and polish pass
+over almost the entire page, plus two new components.
 
-Currently, two official plugins are available:
+For the project overview, section list and setup, see the README on `main`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What this branch changes
 
-## React Compiler
+- 1 commit ahead, 1 commit behind `main`
+- 18 files changed, 732 insertions, 242 deletions
+- Commit: "Better optimization"
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### New components
 
-## Expanding the ESLint configuration
+| File | Purpose |
+| --- | --- |
+| `src/components/FadeInOnScroll.tsx` | Reusable intersection-observer wrapper that reveals children as they enter the viewport. 48 lines. |
+| `src/components/CTABanner.tsx` | Closing call-to-action band. 26 lines. |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Substantially reworked
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| File | Lines changed |
+| --- | --- |
+| `src/components/Hero.tsx` | 198 |
+| `src/components/StickyScrollSection.tsx` | 132 |
+| `src/components/BentoTabs.tsx` | 97 |
+| `src/components/FAQAccordion.tsx` | 96 |
+| `src/components/Intelligence.tsx` | 94 |
+| `src/components/CreatorBanner.tsx` | 63 |
+| `src/index.css` | 30 |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+`HighlightsGallery`, `TransitionsGrid`, `IPadFeatures`, `SoundEditing`,
+`VideoEditing`, `Workflows` and `App.tsx` receive smaller adjustments, mostly to
+wrap sections in the new scroll-reveal component.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Status
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+**Diverged from `main`, not merged.** This branch is 1 commit ahead and 1 behind,
+so neither branch contains the other. The scroll-reveal behaviour and the CTA band
+exist only here; `main` still shows the pre-optimisation presentation.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+To make this the visible version, merge `dev` into `main` and reconcile against
+the one commit `main` has that this branch lacks.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Run
+
+```bash
+npm install
+npm run dev
 ```
