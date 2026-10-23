@@ -1,4 +1,4 @@
-# apple-web
+# Orchard
 
 A single-page Apple-style product marketing site, built as a front-end study in
 scroll-driven layout and sectioned storytelling. The page is composed of 14
